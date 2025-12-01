@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Para mi morcito</title>
+    <style>
+        body {
+            background-color: #ffe6f2;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        #imagen, #imagen2 {
+            width: 80%;
+            max-width: 330px;
+            border-radius: 15px;
+            margin: 20px 0;
+            display: none;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            background-color: #ff4da6;
+            color: white;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #ff1a8c;
+        }
+        #mensaje {
+            margin: 20px 0;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Para mi morcito ❤️</h1>
+
+    <audio id="musica" src="musica.mp3" autoplay loop></audio>
+
+    <img id="imagen" src="imagen.png">
+    <img id="imagen2" src="imagen2.jpg">
+
+    <p id="mensaje">Te amo morcito 💕</p>
+
+    <div id="opciones"></div>
+
+    <script>
+        function iniciarJuego() {
+            document.getElementById("imagen").style.display = "none";
+            document.getElementById("imagen2").style.display = "none";
+
+            mostrarOpciones([
+                { texto: "yo tmb mor", accion: ganar },
+                { texto: "yo mas mi cuchurrumin", accion: ganar },
+                { texto: "yo no", accion: caminoTriste }
+            ]);
+        }
+
+        function mostrarOpciones(lista) {
+            let cont = document.getElementById("opciones");
+            cont.innerHTML = "";
+            lista.forEach(op => {
+                let btn = document.createElement("button");
+                btn.textContent = op.texto;
+                btn.onclick = op.accion;
+                cont.appendChild(btn);
+            });
+        }
+
+        function caminoTriste() {
+            document.getElementById("mensaje").textContent =
+                "morcito, yo siempre voy a dar todo por ti, cada abrazo y cada beso es mi forma de decir nunca te voy a dejar ir mi niña muakk 💗";
+
+            document.getElementById("imagen").style.display = "block";
+
+            mostrarOpciones([
+                { texto: "aea", accion: caminoAea },
+                { texto: "lo voy a pensar", accion: ganar }
+            ]);
+        }
+
+        function caminoAea() {
+            document.getElementById("mensaje").textContent =
+                "en un beso y una mirada puedo decirte cuanto te amo, pero con todo lo que hago quiero demostrarte que te amo mas de lo que piensas, de aqui hasta el agujero negro porque es infinito 💞";
+
+            document.getElementById("imagen").style.display = "none";
+            document.getElementById("imagen2").style.display = "block";
+
+            mostrarOpciones([
+                { texto: "bueno molcito te amito", accion: ganar },
+                { texto: "muak muak muak muak", accion: ganar }
+            ]);
+        }
+
+        function ganar() {
+            document.getElementById("mensaje").textContent =
+                "yeeh ganaste un pase a mi corazon mi amor 💖";
+
+            document.getElementById("imagen").style.display = "none";
+            document.getElementById("imagen2").style.display = "none";
+
+            mostrarOpciones([
+                { texto: "jugar de nuevo", accion: iniciarJuego }
+            ]);
+        }
+
+        // iniciar
+        iniciarJuego();
+    </script>
+
+</body>
+</html>
